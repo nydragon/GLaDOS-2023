@@ -31,6 +31,22 @@ This solution still presented a couple advantages compared to interpretation :
 - Optimization potential
 - Type inference
 
+## Features
+
+- Written in **Haskell**
+- **Abstract Syntax Tree** and **Concrete Parse Tree** implementation
+- Compilation into **assembly like language**
+- **Scheme like** syntax
+- **Infix** notation support
+- **Multitude** of built in functions
+- **Strict** testing policy
+    - Continuous integration running tests on every **Pull Request**
+    - **Over 100** Unit tests and close to **50% coverage**
+    - **Close to 20** Integration tests
+- **Complete documentation**
+  - [Our language](./doc/language-description.md)
+  - [Intermediary assembly language](./doc/compiled-syntax-description.md)
+
 ## Installation
 
 ### Dependency Installation
@@ -77,61 +93,3 @@ By default, both unit and integration tests are run, however you may also specif
 
 - unit
 - integration
-
-## Features
-
-- Written in **Haskell**
-- **Abstract Syntax Tree** and **Concrete Parse Tree** implementation
-- Standard input reading
-- An [ABNF syntax description](./doc/syntax-description.md)
-- An [ABNF syntax description for the "compiled" code](./doc/compiled-syntax-description)
-- **Infix notations** for operators and custom functions
-
-- **Strict** testing policy
-    - Continuous integration running tests on every **Pull Request**
-    - **Over 100** Unit tests and close to **50% coverage**
-    - **Close to 20** Integration tests
-
-### Supported Scheme Features
-
-- Atoms
-    - Signed Integers
-    - Symbol
-- Boolean type
-- Function execution
-- Function definition
-    - Named Functions
-    - Lambda Functions
-- Variable definition
-- Conditional expressions
-
-### Builtin Functions
-
-In addition to these basic features, our interpreter also implements the following builtins :
-
-- println
-- print
-- div
-- mod
-- \*
-- \-
-- \+
-- <
-- <=
-- \>
-- \>=
-- eq?
-
-### Repl mode
-
-You can also enter into an **interactive** session by running :
-
-```
-./glados -i
-```
-
-or
-
-```
-./glados --interactive
-```

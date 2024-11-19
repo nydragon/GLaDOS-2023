@@ -1,6 +1,54 @@
-# Syntax definition of our Scheme implementation
+# Language Description
 
-This document defines the syntax of this specific implementation of Scheme using the [Augmented Backus-Naur form](https://en.wikipedia.org/wiki/Augmented_Backus%E2%80%93Naur_form) (also [ABNF](https://www.rfc-editor.org/rfc/rfc5234)).
+
+### Supported Scheme Features
+
+- Atoms
+    - Signed Integers
+    - Symbol
+- Boolean type
+- Function execution
+- Function definition
+    - Named Functions
+    - Lambda Functions
+- Variable definition
+- Conditional expressions
+
+### Builtin Functions
+
+In addition to these basic features, our interpreter also implements the following builtins :
+
+- println
+- print
+- div
+- mod
+- \*
+- \-
+- \+
+- <
+- <=
+- \>
+- \>=
+- eq?
+
+### Repl mode
+
+You can also enter into an **interactive** session by running :
+
+```
+./glados -i
+```
+
+or
+
+```
+./glados --interactive
+```
+
+
+## Context Free Grammar (ABNF)
+
+The following is a description of our scheme like programming language using the [Augmented Backus-Naur form](https://en.wikipedia.org/wiki/Augmented_Backus%E2%80%93Naur_form) (also [ABNF](https://www.rfc-editor.org/rfc/rfc5234)).
 
 
 ```ABNF
