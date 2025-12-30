@@ -12,7 +12,8 @@ data Args = Args {
     file  :: Maybe FilePath,
     help  :: Bool,
     debug :: Bool,
-    interactive :: Bool
+    interactive :: Bool,
+    outputFile :: Maybe FilePath
 } deriving  (Show, Eq)
 
 defaultOptions :: Args
@@ -20,7 +21,8 @@ defaultOptions = Args {
     file        = Nothing,
     help        = False,
     debug       = False,
-    interactive = False
+    interactive = False,
+    outputFile = Nothing
 }
 
 options :: [OptDescr (Args -> Args)]
@@ -29,7 +31,8 @@ options =
         Option ['f'] ["file"]  (OptArg ((\ f opts -> opts { file = Just f }) . fromMaybe "stdin") "FILE") "The FILE that is to be executed.",
         Option ['h'] ["help"] (NoArg (\ opts -> opts { help = True })) "Display this message.",
         Option ['d'] ["debug"] (NoArg (\ opts -> opts { debug = True })) "Enter debug mode",
-        Option ['i'] ["interactive"] (NoArg (\ opts -> opts { interactive = True })) "Enter interactive REPL"
+        Option ['i'] ["interactive"] (NoArg (\ opts -> opts { interactive = True })) "Enter interactive REPL",
+        Option ['o'] ["output"] (ReqArg (\f opts -> opts {outputFile = Just f}) "OUTPUT") "TODO"
     ]
 
 parse :: [String] -> IO (Args, [String])
